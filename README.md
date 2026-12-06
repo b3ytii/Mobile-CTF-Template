@@ -21,11 +21,24 @@ It runs the challenge inside an emulator and exposes only what a player needs:
 
 CTF authors who build Android challenges and want a reusable, reproducible way to host them, and organizers who need to run those challenges for players without giving up control of the APK.
 
+## Requirements and hosting
+
+- **Linux host with KVM.** The emulator needs hardware acceleration, and the compose file passes `/dev/kvm` into the container. Check with `ls /dev/kvm`. It will not run on Docker Desktop for macOS or Windows. On a cloud VM, nested virtualization must be enabled, or use bare metal.
+- **Docker and Docker Compose v2.**
+- **Resources:** about 2 CPUs and 4 GB RAM per instance (the limits set in `docker-compose.yml`).
+- **One container per player or team.** For multiple teams, use a spawner (for example a CTFd container plugin) or run several copies with different ports and container names.
+- **Ports:** noVNC on `6080` and the APK uploader on `8080`, both bound to `127.0.0.1`. For real events, put them behind a reverse proxy with TLS and per-team auth. The uploader has no authentication of its own.
+- **Keep the image private.** The challenge APK is baked into the image at build time.
+
+Quick start and full details are in [`USAGE.md`](USAGE.md).
+
 ## Limits
 
 This is a speed bump against static analysis, not a wall. A solver APK installed on the device can still read the challenge APK's file from its own sandbox, and outbound traffic is open unless you add the optional host-level egress block described in `USAGE.md`. Design challenges so the flag depends on runtime behavior rather than on a static read of the APK. The template is also untested on a real boot, so use the first-boot checklist in `USAGE.md` before relying on it.
 
 See [`USAGE.md`](USAGE.md) for setup, configuration, the security model and troubleshooting.
+
+
 
 ## Credits
 

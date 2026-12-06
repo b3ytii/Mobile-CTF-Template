@@ -233,3 +233,5 @@ Run this once with a real challenge APK before you rely on the template.
 - Decide whether the solve needs special permissions. If it does, plan around disabled Settings.
 - Decide per-player vs shared instances. A shared uploader would need a per-client rate limit rather than the current global one.
 - Consider a reset endpoint or documented "restart your instance" flow for players who wedge the emulator.
+
+**Credits:** : https://github.com/budtmo/docker-android

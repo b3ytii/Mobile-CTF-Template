@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Challenge APKs
+apks/*.apk
+
+# Local configuration
+.env
+
+# Archives
+*.zip
+*.tar.gz
+
+# Logs
+*.log
